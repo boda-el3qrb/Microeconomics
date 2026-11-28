@@ -1092,9 +1092,9 @@
         contactNote: "للملاحظات والاستفسارات الأكاديمية عبر القنوات الرسمية",
         footerCopy: "منصة العقرب السندال لـ الاقتصاد الجزئي التفاعلية",
         contacts: [
-          { id: "wa", label: "واتساب", url: "https://wa.me/201000000000", handle: "مباشر" },
-          { id: "fb", label: "فيسبوك", url: "https://facebook.com", handle: "الصفحة الرسمية" },
-          { id: "ig", label: "إنستغرام", url: "https://instagram.com", handle: "الحساب الرسمي" }
+          { id: "wa", label: "واتساب", url: "https://wa.me/201117632401", handle: "01117632401" },
+          { id: "fb", label: "فيسبوك", url: "https://www.facebook.com/ABN.1.SAYED", handle: "ABN.1.SAYED" },
+          { id: "ig", label: "إنستغرام", url: "https://www.instagram.com/xx__abn_sayed__xx", handle: "@xx__abn_sayed__xx" }
         ]
       },
       chapters: [
@@ -1745,7 +1745,9 @@
           settings: {
             ...structuredClone(DEFAULT_DATA.settings),
             ...(parsed.settings || {}),
-            contacts: parsed.settings?.contacts?.length ? parsed.settings.contacts : structuredClone(DEFAULT_DATA.settings.contacts)
+            contacts: (parsed.settings?.contacts?.length && !parsed.settings.contacts.some(c => /wa\.me\/201000000000|^https:\/\/(facebook|instagram)\.com\/?$/.test((c.url || "").trim())))
+              ? parsed.settings.contacts
+              : structuredClone(DEFAULT_DATA.settings.contacts)
           }
         };
       } catch (e) {
